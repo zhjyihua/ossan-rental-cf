@@ -13,7 +13,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "ossan-rental-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "18125349-5117-4a88-9b20-d43f8511b51f"
 
 # Secrets (set in Cloudflare dashboard, never in code):
 #   ADMIN_TOKEN  - operator token for the admin backend
