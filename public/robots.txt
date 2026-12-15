@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ossan-rental.hu-chat.workers.dev/sitemap.xml
