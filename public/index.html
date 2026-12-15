@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出租大叔 · 找个大叔，聊聊人生</title>
+<style>
+:root{--bg:#fdf8f2;--card:#fff;--ink:#3a2f28;--muted:#8a7a6d;--accent:#e07840;--accent2:#f4a259;--line:#f0e2d4;--ok:#3d9970;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#f6b17a,#e07840);color:#fff;padding:28px 18px 20px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:2px}header p{margin:8px 0 0;opacity:.95}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font-size:15px;cursor:pointer}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.price{font-size:22px;color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.uncle img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#f3e7d8}
+.uncle .ph{width:100%;height:180px;border-radius:10px;background:#f3e7d8;display:flex;align-items:center;justify-content:center;font-size:52px}
+.tag{display:inline-block;background:#fdeeda;color:#b45a1f;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font-size:15px;background:#fff}
+label{font-size:14px;color:var(--muted)}
+button.primary{background:var(--accent);color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:16px;cursor:pointer;width:100%}
+button.ghost{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.muted{color:var(--muted);font-size:14px}.code{font-size:24px;letter-spacing:3px;font-weight:700;color:var(--accent);text-align:center;padding:10px;background:#fff7ee;border-radius:10px}
+.st{padding:2px 10px;border-radius:999px;font-size:13px;background:#eee}
+.st.pending{background:#fff3cd}.st.confirmed,.st.approved,.st.completed{background:#d7f0e2}.st.cancelled,.st.rejected,.st.paused{background:#f6d7d7}
+.hidden{display:none}h2{margin:18px 0 8px}ul{padding-left:20px;line-height:1.9}
+.err{color:var(--bad)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header>
+  <h1>出租大叔</h1>
+  <p>找个阅历丰富的大叔，陪你聊聊人生</p>
+</header>
+<nav>
+  <button data-v="home" class="on">首页</button>
+  <button data-v="find">找大叔</button>
+  <button data-v="join">大叔入驻</button>
+  <button data-v="mine">我的</button>
+  <button data-v="admin">运营后台</button>
+</nav>
+<main>
+  <!-- HOME -->
+  <section id="v-home">
+    <div class="card">
+      <h2>这是什么服务？</h2>
+      <p>「出租大叔」把阅历丰富、为人可靠的中年男性介绍给你：陪你聊天、听你倾诉、聊聊人生与职场困惑，陪吃饭、散步、看演出、逛展览。就像一位见多识广的长辈朋友，陪你把心事说开，把日子过顺。</p>
+      <p class="price">统一价 ¥99 / 小时</p>
+      <p class="muted">交通、餐饮、门票等实费由客户另付；提交预约不扣款，运营确认后联系付款。</p>
+    </div>
+    <div class="card">
+      <h2>健康陪伴守则</h2>
+      <ul>
+        <li>服务内容限于：聊天倾听、人生与职场咨询、陪吃饭、散步、看演出、逛展览等健康陪伴。</li>
+        <li>见面地点须为公共场所；请勿约定私下见面或交换联系方式（手机号、社交账号）。</li>
+        <li>禁止违法、危险、推销与任何不当请求；大叔有权拒绝并终止服务。</li>
+        <li>每位大叔都经过运营审核；投诉满三次自动下架。</li>
+        <li>未满 18 岁不得预约。</li>
+      </ul>
+      <button class="primary" onclick="go('find')">去找大叔</button>
+    </div>
+    <div class="card">
+      <h2>预约流程</h2>
+      <ul>
+        <li>1. 在「找大叔」里选一位大叔，填写需求、三个候选时间与公共场所见面地点。</li>
+        <li>2. 提交后得到 12 位查询码，在「我的」里随时查进度。</li>
+        <li>3. 运营确认后联系你付款，确认见面细节。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FIND -->
+  <section id="v-find" class="hidden">
+    <div class="card">
+      <div class="row">
+        <input id="f-city" placeholder="城市，如：温州">
+        <input id="f-tag" placeholder="擅长，如：职场咨询">
+        <input id="f-q" placeholder="关键词">
+      </div>
+      <button class="primary" onclick="loadUncles()">筛选</button>
+    </div>
+    <div id="uncle-list" class="grid"></div>
+    <p id="uncle-empty" class="muted hidden">暂时没有符合条件的大叔。首批大叔正在招募审核中，敬请期待。</p>
+  </section>
+
+  <!-- DETAIL + BOOK -->
+  <section id="v-detail" class="hidden">
+    <button class="ghost" onclick="go('find')">← 返回列表</button>
+    <div id="detail-box"></div>
+    <div class="card">
+      <h2>预约这位大叔</h2>
+      <label>你的称呼</label><input id="b-name" maxlength="30" placeholder="如：小林">
+      <label>想聊什么 / 需要什么陪伴</label><textarea id="b-need" rows="3" maxlength="500" placeholder="如：最近工作压力大，想找人聊聊职业规划"></textarea>
+      <label>时长（小时）</label>
+      <select id="b-hours"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      <label>候选时间 1（必填）</label><input id="b-t1" maxlength="60" placeholder="如：周六 14:00">
+      <label>候选时间 2</label><input id="b-t2" maxlength="60" placeholder="如：周六 16:00">
+      <label>候选时间 3</label><input id="b-t3" maxlength="60" placeholder="如：周日 10:00">
+      <label>见面地点（公共场所）</label><input id="b-place" maxlength="100" placeholder="如：市图书馆一楼咖啡区">
+      <label>联系方式（仅运营可见，用于确认预约）</label><input id="b-contact" maxlength="100" placeholder="手机号或微信号">
+      <p class="muted">提交不扣款；运营确认后联系你付款。交通、餐饮、门票等实费另付。</p>
+      <button class="primary" onclick="submitBooking()">提交预约</button>
+      <div id="b-result"></div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="v-join" class="hidden">
+    <div class="card">
+      <h2>大叔入驻申请</h2>
+      <p class="muted">35 岁以上、阅历丰富、乐于倾听的男性朋友欢迎申请。审核通过后上架展示；投诉满三次自动下架。</p>
+      <label>昵称</label><input id="a-nick" maxlength="30" placeholder="如：老陈">
+      <label>年龄（35 岁以上）</label><input id="a-age" type="number" min="35" max="100">
+      <label>城市</label><input id="a-city" maxlength="30" placeholder="如：温州">
+      <label>擅长标签（逗号分隔）</label><input id="a-tags" maxlength="120" placeholder="如：职场咨询, 钓鱼, 陪看球">
+      <label>经历介绍</label><textarea id="a-intro" rows="4" maxlength="1000" placeholder="简单介绍你的经历与能提供的陪伴"></textarea>
+      <label>照片（可选，≤2MB，jpg/png/webp）</label><input id="a-photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <label>联系方式（仅运营可见）</label><input id="a-contact" maxlength="100" placeholder="手机号或微信号">
+      <button class="primary" onclick="submitApply()">提交申请</button>
+      <div id="a-result"></div>
+    </div>
+  </section>
+
+  <!-- MINE -->
+  <section id="v-mine" class="hidden">
+    <div class="card">
+      <h2>凭查询码查进度</h2>
+      <label>12 位查询码（预约或入驻申请提交时发放）</label>
+      <input id="q-code" maxlength="12" placeholder="如：AB3K9XZ7PQ2M" style="text-transform:uppercase">
+      <button class="primary" onclick="submitQuery()">查询</button>
+      <div id="q-result"></div>
+    </div>
+    <div class="card">
+      <h2>对服务不满意？</h2>
+      <label>预约查询码</label><input id="c-code" maxlength="12" style="text-transform:uppercase">
+      <label>投诉原因</label><textarea id="c-reason" rows="2" maxlength="500"></textarea>
+      <button class="primary" onclick="submitComplaint()">提交投诉</button>
+      <div id="c-result"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="hidden">
+    <div class="card" id="admin-login">
+      <h2>运营后台登录</h2>
+      <label>运营令牌（ADMIN_TOKEN）</label><input id="adm-token" type="password">
+      <button class="primary" onclick="adminLogin()">进入后台</button>
+      <div id="adm-login-msg"></div>
+    </div>
+    <div id="admin-panel" class="hidden">
+      <div class="card"><h2>概览</h2><div id="adm-overview"></div></div>
+      <div class="card"><h2>入驻审核</h2><div id="adm-apps"></div></div>
+      <div class="card"><h2>预约管理</h2><div id="adm-bookings"></div></div>
+      <div class="card"><h2>投诉记录</h2><div id="adm-complaints"></div></div>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={pending:'待确认',confirmed:'已确认',completed:'已完成',cancelled:'已取消',approved:'已通过',rejected:'已驳回',paused:'已暂停'};
+let curUncle=null;
+function go(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['home','find','detail','join','mine','admin'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));if(v==='find')loadUncles();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+async function api(path,opts){const r=await fetch(path,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+function uncleCard(u){return `<div class="card uncle">${u.hasPhoto?`<img src="/api/photo/${u.id}" alt="">`:'<div class="ph">🧔</div>'}<h3>${esc(u.nickname)} · ${esc(u.age)}岁 · ${esc(u.city)}</h3><div>${u.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p class="muted">${esc(u.intro)}</p><button class="primary" onclick="openUncle(${u.id})">查看并预约</button></div>`}
+async function loadUncles(){const p=new URLSearchParams();if($('f-city').value)p.set('city',$('f-city').value);if($('f-tag').value)p.set('tag',$('f-tag').value);if($('f-q').value)p.set('q',$('f-q').value);try{const j=await api('/api/uncles?'+p);$('uncle-list').innerHTML=j.uncles.map(uncleCard).join('');$('uncle-empty').classList.toggle('hidden',j.uncles.length>0)}catch(e){$('uncle-list').innerHTML='<p class="err">加载失败：'+esc(e.message)+'</p>'}}
+async function openUncle(id){try{const j=await api('/api/uncles/'+id);curUncle=j.uncle;$('detail-box').innerHTML=uncleCard(j.uncle).replace('查看并预约','已选择这位大叔');go('detail')}catch(e){alert('加载失败：'+e.message)}}
+async function submitBooking(){if(!curUncle)return;const body={uncleId:curUncle.id,clientName:$('b-name').value,need:$('b-need').value,hours:+$('b-hours').value,time1:$('b-t1').value,time2:$('b-t2').value,time3:$('b-t3').value,place:$('b-place').value,contact:$('b-contact').value};try{const j=await api('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('b-result').innerHTML=`<p class="ok">预约提交成功，金额 ¥${j.price}（确认后付款）。请保存查询码：</p><div class="code">${esc(j.code)}</div><p class="muted">凭此码在「我的」里查进度，丢了无法找回。</p>`}catch(e){$('b-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
+function readPhoto(){return new Promise(res=>{const f=$('a-photo').files[0];if(!f)return res(null);if(f.size>2*1024*1024)return res({error:'照片超过 2MB'});const r=new FileReader();r.onload=()=>res({mime:f.type,data:String(r.result).split(',')[1]});r.readAsDataURL(f)})}
+async function submitApply(){const photo=await readPhoto();if(photo&&photo.error){$('a-result').innerHTML='<p class="err">'+esc(photo.error)+'</p>';return}const body={nickname:$('a-nick').value,age:+$('a-age').value,city:$('a-city').value,tags:$('a-tags').value,intro:$('a-intro').value,contact:$('a-contact').value,photo};try{const j=await api('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('a-result').innerHTML=`<p class="ok">申请提交成功，等待运营审核。请保存查询码：</p><div class="code">${esc(j.code)}</div>`}catch(e){$('a-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
+async function submitQuery(){try{const j=await api('/api/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('q-code').value})});if(j.kind==='booking'){const b=j.booking;$('q-result').innerHTML=`<div class="card"><p>预约大叔：${esc(b.uncle_name)}（${esc(b.uncle_city)}）</p><p>状态：<span class="st ${esc(b.status)}">${esc(ST[b.status]||b.status)}</span></p><p>时长 ${esc(b.hours)} 小时 · 金额 ¥${esc(b.price)}</p><p>候选时间：${esc(b.time1)} ${esc(b.time2)} ${esc(b.time3)}</p><p>地点：${esc(b.place)}</p>${b.confirmed_at?'<p>确认时间：'+esc(b.confirmed_at)+'</p>':''}</div>`}else{const a=j.application;$('q-result').innerHTML=`<div class="card"><p>入驻申请：${esc(a.nickname)}（${esc(a.city)}）</p><p>状态：<span class="st ${esc(a.status)}">${esc(ST[a.status]||a.status)}</span></p></div>`}}catch(e){$('q-result').innerHTML='<p class="err">查询失败：'+esc(e.message)+'</p>'}}
+async function submitComplaint(){try{await api('/api/complaint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('c-code').value,reason:$('c-reason').value})});$('c-result').innerHTML='<p class="ok">投诉已收到，运营会跟进处理。</p>'}catch(e){$('c-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
+// admin
+let admToken=sessionStorage.getItem('admToken')||'';
+async function adm(path,opts={}){opts.headers={...(opts.headers||{}),'x-admin-token':admToken};return api(path,opts)}
+async function adminLogin(){admToken=$('adm-token').value;try{await adm('/api/admin/overview');sessionStorage.setItem('admToken',admToken);$('admin-login').classList.add('hidden');$('admin-panel').classList.remove('hidden');loadAdmin()}catch(e){$('adm-login-msg').innerHTML='<p class="err">令牌不正确</p>'}}
+async function loadAdmin(){const o=await adm('/api/admin/overview');const v=o.overview;$('adm-overview').innerHTML=`<p>待审核入驻 ${v.pending_apps} · 在架大叔 ${v.approved_uncles} · 待确认预约 ${v.pending_bookings} · 已完成 ${v.completed_bookings} · 营收 ¥${v.revenue}</p>`;
+const a=await adm('/api/admin/applications');$('adm-apps').innerHTML=a.applications.length?a.applications.map(u=>`<div class="card"><b>${esc(u.nickname)}</b> ${esc(u.age)}岁 · ${esc(u.city)} · 投诉 ${esc(u.complaints)} 次 <span class="st ${esc(u.status)}">${esc(ST[u.status]||u.status)}</span><p class="muted">${esc(u.tags)}<br>${esc(u.intro)}<br>联系：${esc(u.contact)}</p><div class="row"><button class="ghost" onclick="appAct(${u.id},'approve')">通过上架</button><button class="ghost" onclick="appAct(${u.id},'reject')">驳回</button><button class="ghost" onclick="appAct(${u.id},'pause')">暂停</button><button class="ghost" onclick="appAct(${u.id},'resume')">恢复</button></div></div>`).join(''):'<p class="muted">暂无申请</p>';
+const b=await adm('/api/admin/bookings');$('adm-bookings').innerHTML=b.bookings.length?b.bookings.map(x=>`<div class="card"><b>${esc(x.client_name)}</b> → ${esc(x.uncle_name)} · ¥${esc(x.price)} <span class="st ${esc(x.status)}">${esc(ST[x.status]||x.status)}</span><p class="muted">需求：${esc(x.need)}<br>时间：${esc(x.time1)} ${esc(x.time2)} ${esc(x.time3)} · 地点：${esc(x.place)}<br>联系：${esc(x.contact)}</p><div class="row"><button class="ghost" onclick="bkAct(${x.id},'confirm')">确认</button><button class="ghost" onclick="bkAct(${x.id},'complete')">完成</button><button class="ghost" onclick="bkAct(${x.id},'cancel')">取消</button></div></div>`).join(''):'<p class="muted">暂无预约</p>';
+const c=await adm('/api/admin/complaints');$('adm-complaints').innerHTML=c.complaints.length?c.complaints.map(x=>`<p>大叔 ${esc(x.uncle_name)}：${esc(x.reason)} <span class="muted">${esc(x.created_at)}</span></p>`).join(''):'<p class="muted">暂无投诉</p>'}
+async function appAct(id,act){await adm(`/api/admin/applications/${id}/${act}`,{method:'POST'});loadAdmin()}
+async function bkAct(id,act){await adm(`/api/admin/bookings/${id}/${act}`,{method:'POST'});loadAdmin()}
+if(admToken){$('admin-login').classList.add('hidden');$('admin-panel').classList.remove('hidden');loadAdmin().catch(()=>{})}
+</script>
+</body>
+</html>
