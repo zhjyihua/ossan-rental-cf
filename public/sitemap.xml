@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/</loc>
+    <loc>https://ossan-rental.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/guide</loc>
+    <loc>https://ossan-rental.com/guide</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/safety</loc>
+    <loc>https://ossan-rental.com/safety</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/join-guide</loc>
+    <loc>https://ossan-rental.com/join-guide</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/faq</loc>
+    <loc>https://ossan-rental.com/faq</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/about</loc>
+    <loc>https://ossan-rental.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ossan-rental.hu-chat.workers.dev/privacy</loc>
+    <loc>https://ossan-rental.com/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

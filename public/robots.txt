@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://ossan-rental.hu-chat.workers.dev/sitemap.xml
+Sitemap: https://ossan-rental.com/sitemap.xml
