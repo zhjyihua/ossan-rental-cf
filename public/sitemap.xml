@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ossan-rental.com/</loc>
     <changefreq>daily</changefreq>
@@ -7,31 +7,241 @@
   </url>
   <url>
     <loc>https://ossan-rental.com/guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/guide"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ossan-rental.com/safety</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/safety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/safety"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/safety"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/safety"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/safety</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/safety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/safety"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/safety"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/safety"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/safety</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/safety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/safety"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/safety"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/safety"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/safety</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/safety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/safety"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/safety"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/safety"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ossan-rental.com/join-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/join-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/join-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/join-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/join-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/join-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/join-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/join-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/join-guide"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ossan-rental.com/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/faq"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/faq"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/faq"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/faq"/>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ossan-rental.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ossan-rental.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ossan-rental.com/ko/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ossan-rental.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ossan-rental.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ossan-rental.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ossan-rental.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ossan-rental.com/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

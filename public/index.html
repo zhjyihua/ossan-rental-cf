@@ -63,6 +63,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer;font-size:15px}
 .faq p{margin:8px 0 0;font-size:14px;line-height:1.8;color:#6b5540}
+.langsw{display:inline-flex;gap:4px;margin-left:8px}.langsw button{padding:6px 10px;font-size:13px}.langsw button.lon{background:#3a2f28;color:#fff;border-color:#3a2f28}
 </style>
 <meta name="google-adsense-account" content="ca-pub-2074335116979449">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2074335116979449" crossorigin="anonymous"></script>
@@ -77,7 +78,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
   <button data-v="find">找大叔</button>
   <button data-v="join">大叔入驻</button>
   <button data-v="mine">我的</button>
-  <button data-v="admin">运营后台</button>
+  <button data-v="admin">运营后台</button><span class="langsw"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="ko">한국어</button></span>
 </nav>
 <main>
   <!-- HOME -->
@@ -250,30 +251,397 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- i18n (zh / en / ja) ----------
+const DICT={
+"出租大叔":["Ossan Rental","おっさんレンタル"],
+"找个阅历丰富的大叔，陪你聊聊人生":["Find a seasoned uncle to talk about life with","人生経験豊かなおじさんと、人生を語り合おう"],
+"首页":["Home","ホーム"],
+"找大叔":["Find an uncle","おじさんを探す"],
+"大叔入驻":["Become an uncle","おじさん登録"],
+"我的":["My page","マイページ"],
+"运营后台":["Operator","運営管理"],
+"找个大叔，":["Find an uncle, ","おじさんと、"],
+"聊聊人生":["talk about life","人生を語ろう"],
+"职场卡住了、心事没处说、一个人吃饭没意思——找一位阅历丰富的大叔，喝杯茶，聊聊。低压力，不评判，像一位邻家老哥。":["Stuck at work, carrying worries with no one to tell, tired of eating alone? Sit down with a seasoned uncle over tea. Low pressure, no judgment — like a friendly older brother next door.","仕事で行き詰まった、悩みを話す相手がいない、一人ご飯が味気ない——経験豊かなおじさんとお茶を飲みながら語り合いませんか。プレッシャーなし、批判なし。近所の頼れる兄貴のような存在です。"],
+"不是约会，是陪伴 · 只在公共场所见面":["Not dating — companionship · public places only","デートではありません。寄り添いです · 公共の場所でのみお会いします"],
+"大叔陪喝茶聊天":["An uncle chatting over tea","お茶を飲みながら語らうおじさん"],
+"氛围示意图":["Atmosphere illustration","雰囲気イメージ"],
+"我是大叔，想入驻":["I'm an uncle — I'd like to join","おじさんです。登録したい"],
+"🛡 公共场所见面":["🛡 Public places only","🛡 公共の場所で会います"],
+"✓ 实名审核上架":["✓ Verified & reviewed","✓ 本人確認・審査済み"],
+"⚖ 投诉3次自动下架":["⚖ 3 complaints = removed","⚖ 苦情3回で自動掲載停止"],
+"💬 健康陪伴守则":["💬 Healthy companionship rules","💬 健康的な寄り添いのルール"],
+"三步，约到一位大叔":["Book an uncle in 3 steps","3ステップでおじさんを予約"],
+"流程写死在系统里，信任先行":["A clear, fixed process — trust first","仕組みで決まった流れ。信頼が第一です"],
+"选大叔":["Choose","選ぶ"],
+"按城市、话题看大叔资料：年龄、阅历、擅长聊什么，挑一位合眼缘的。":["Browse uncles by city and topic: age, experience, and what they love to talk about. Pick one who feels right.","都市や話題でおじさんのプロフィールを見て、年齢・経験・得意な話題から、気が合いそうな一人を選びましょう。"],
+"提交预约":["Book","予約する"],
+"写下想聊的事，给出 3 个候选时间，选一个公共场所见面点。提交免费，得到查询码随时查进度。":["Tell us what you'd like to talk about, give 3 candidate times, and pick a public meeting place. Submitting is free, and you get a code to track your booking.","話したいことを書き、候補時間を3つ出し、公共の待ち合わせ場所を選びます。申込は無料で、進捗確認コードが発行されます。"],
+"确认后见面":["Meet after confirmation","確認後に会う"],
+"运营确认后联系付款，¥99/小时。咖啡馆、茶馆、公园——只在公共场所。":["After the operator confirms, we contact you for payment: ¥99/hour. Cafés, tea houses, parks — public places only.","運営が確認後にお支払いのご連絡をします。1時間¥99。カフェ、茶館、公園など公共の場所のみです。"],
+"大叔能陪你做什么":["What can an uncle do with you?","おじさんと何ができますか"],
+"卖的不是「租个人」，是「不孤单的空间」":["Not renting a person — a space where you don't have to be alone","「人を借りる」のではなく、「一人じゃない時間」を"],
+"倾诉聊天":["Talk it out","悩みを話す"],
+"心事说给一个不评判你的人听，说完就轻了。":["Tell your worries to someone who won't judge you. You'll feel lighter.","批判しない人に悩みを話すと、心が軽くなります。"],
+"人生咨询":["Life advice","人生相談"],
+"职场、家庭、转行——听听过来人的看法。":["Work, family, career changes — hear from someone who's been there.","仕事、家庭、転職——経験者の意見を聞きましょう。"],
+"陪吃饭散步":["Meals & walks","食事と散歩"],
+"一个人吃饭没意思，散步缺个伴。":["Eating alone is dull; walks are better with company.","一人ご飯は味気ない。散歩にも相手がほしい。"],
+"陪看演出":["Shows & events","観劇・イベント"],
+"话剧、展览、球赛，有人一起聊才尽兴。":["Plays, exhibitions, ball games — better with someone to talk to.","演劇、展覧会、スポーツ観戦。語り合える相手がいると楽しい。"],
+"价格透明，不藏着掖着":["Transparent pricing, no hidden fees","料金は透明、隠し費用なし"],
+"/ 小时 · 统一价":["/ hour · flat rate","/ 時間 · 一律料金"],
+"预约提交":["Booking submission","予約申込"],
+"免费":["Free","無料"],
+"付款时机":["When you pay","お支払い時期"],
+"运营确认后":["After operator confirmation","運営の確認後"],
+"交通、餐饮、门票":["Transport, food, tickets","交通費・飲食・入場料"],
+"客户另付":["Paid by client","お客様負担"],
+"见面地点":["Meeting place","待ち合わせ場所"],
+"公共场所":["Public places","公共の場所"],
+"首批大叔招募中":["First uncles now being recruited","第一期おじさん募集中"],
+"列表为空，是因为我们只上架审核通过的真人":["The list is empty because we only list real people who pass review","リストが空なのは、審査を通過した実在の方だけを掲載するからです"],
+"👴 第一批大叔正在审核":["👴 First uncles under review","👴 第一期おじさん審査中"],
+"35 岁以上、阅历真实、愿意倾听——通过审核的大叔会陆续上架。":["Aged 35+, real experience, happy to listen — approved uncles will appear here soon.","35歳以上、経験豊かで、話を聞くのが好きな方——審査を通過したおじさんが順次掲載されます。"],
+"想预约？先去「找大叔」看看，上架后即可预约。":["Want to book? Check \"Find an uncle\" — booking opens as uncles are listed.","予約したい方は「おじさんを探す」をご覧ください。掲載後すぐに予約できます。"],
+"申请当大叔":["Apply to become an uncle","おじさんに申し込む"],
+"看看大叔列表":["See the uncle list","おじさん一覧を見る"],
+"健康陪伴守则":["Healthy companionship rules","健康的な寄り添いのルール"],
+"服务内容限于：聊天倾听、人生与职场咨询、陪吃饭、散步、看演出、逛展览等健康陪伴。":["Services are limited to healthy companionship: conversation and listening, life and career advice, meals, walks, shows, and exhibitions.","サービスは健康的な寄り添いに限ります：会話と傾聴、人生・仕事の相談、食事、散歩、観劇、展覧会など。"],
+"见面地点须为公共场所；请勿约定私下见面或交换联系方式（手机号、社交账号）。":["Meetings must be in public places. Do not arrange private meetings or exchange contact details (phone numbers, social accounts).","待ち合わせは公共の場所のみ。個人的な連絡先の交換や私的な約束は禁止です。"],
+"禁止违法、危险、推销与任何不当请求；大叔有权拒绝并终止服务。":["Illegal, dangerous, sales-related, or any improper requests are prohibited. Uncles may refuse and end the session.","違法・危険な行為、勧誘、不適切な要求は禁止です。おじさんはお断りし、サービスを終了できます。"],
+"每位大叔都经过运营审核；投诉满三次自动下架。":["Every uncle is reviewed by the operator. Three complaints and an uncle is automatically removed.","すべてのおじさんは運営の審査を受けます。苦情3回で自動的に掲載停止となります。"],
+"未满 18 岁不得预约。":["You must be 18 or older to book.","18歳未満の方は予約できません。"],
+"常见问题":["FAQ","よくある質問"],
+"这是约会服务吗？":["Is this a dating service?","これはデートサービスですか？"],
+"不是。出租大叔提供的是聊天、倾听、人生咨询等健康陪伴，只在公共场所见面，禁止私下约定与交换联系方式。":["No. Ossan Rental offers healthy companionship — conversation, listening, and life advice. Meetings are in public places only, and private arrangements or exchanging contact details are prohibited.","いいえ。おっさんレンタルは会話、傾聴、人生相談などの健康的な寄り添いです。公共の場所でのみお会いし、私的な約束や連絡先交換は禁止です。"],
+"安全吗？":["Is it safe?","安全ですか？"],
+"大叔需经运营审核才能上架；见面地点在预约时就定为公共场所；投诉满 3 次自动下架。详见":["Uncles must pass operator review before listing; the meeting place is set as a public place when you book; three complaints means automatic removal. See ","おじさんは運営の審査を通過して初めて掲載されます。待ち合わせ場所は予約時に公共の場所に決まり、苦情3回で自動掲載停止です。詳しくは"],
+"安全守则":["Safety rules","安全ルール"],
+"。":[".","。"],
+"多少钱？怎么付？":["How much? How do I pay?","料金と支払い方法は？"],
+"¥99/小时统一价。提交预约免费，运营确认后再联系付款；交通、餐饮等费用另付。更多问题见":["Flat rate: ¥99/hour. Submitting a booking is free; after the operator confirms, we contact you for payment. Transport and food are extra. More answers in the ","一律1時間¥99。予約申込は無料で、運営の確認後に支払いのご連絡をします。交通費や飲食費は別途です。詳しくは"],
+"筛选":["Filter","絞り込む"],
+"暂时没有符合条件的大叔。首批大叔正在招募审核中，敬请期待。":["No uncles match your filters yet. Our first uncles are being recruited and reviewed — please check back soon.","条件に合うおじさんはまだいません。第一期おじさんは募集中・審査中です。もうしばらくお待ちください。"],
+"← 返回列表":["← Back to list","← 一覧に戻る"],
+"预约这位大叔":["Book this uncle","このおじさんを予約"],
+"你的称呼":["Your name","お名前"],
+"想聊什么 / 需要什么陪伴":["What would you like to talk about / what company do you need?","何を話したいですか / どんな寄り添いが必要ですか"],
+"时长（小时）":["Duration (hours)","時間（時間単位）"],
+"候选时间 1（必填）":["Candidate time 1 (required)","候補時間1（必須）"],
+"候选时间 2":["Candidate time 2","候補時間2"],
+"候选时间 3":["Candidate time 3","候補時間3"],
+"见面地点（公共场所）":["Meeting place (public place)","待ち合わせ場所（公共の場所）"],
+"联系方式（仅运营可见，用于确认预约）":["Contact (visible to operator only, for booking confirmation)","連絡先（運営のみ閲覧、予約確認用）"],
+"提交不扣款；运营确认后联系你付款。交通、餐饮、门票等实费另付。":["No charge on submission; the operator will contact you for payment after confirmation. Transport, food, and tickets are extra.","申込時に課金はありません。確認後に運営から支払いのご連絡をします。交通費・飲食・入場料は別途です。"],
+"提交预约":["Submit booking","予約を申し込む"],
+"大叔入驻申请":["Apply to become an uncle","おじさん登録申請"],
+"35 岁以上、阅历丰富、乐于倾听的男性朋友欢迎申请。审核通过后上架展示；投诉满三次自动下架。":["Men aged 35+ with rich experience who enjoy listening are welcome to apply. Approved uncles are listed publicly; three complaints means automatic removal.","35歳以上で経験豊か、話を聞くのが好きな男性のご応募を歓迎します。審査通過後に掲載され、苦情3回で自動掲載停止となります。"],
+"昵称":["Nickname","ニックネーム"],
+"年龄（35 岁以上）":["Age (35 or older)","年齢（35歳以上）"],
+"城市":["City","都市"],
+"擅长标签（逗号分隔）":["Strength tags (comma-separated)","得意タグ（カンマ区切り）"],
+"经历介绍":["Your story","経歴紹介"],
+"照片（可选，≤2MB，jpg/png/webp）":["Photo (optional, ≤2MB, jpg/png/webp)","写真（任意、2MB以下、jpg/png/webp）"],
+"联系方式（仅运营可见）":["Contact (operator only)","連絡先（運営のみ）"],
+"提交申请":["Submit application","申請する"],
+"凭查询码查进度":["Track with your code","コードで進捗確認"],
+"12 位查询码（预约或入驻申请提交时发放）":["12-character code (issued when you book or apply)","12文字のコード（予約・申請時に発行）"],
+"查询":["Check","確認する"],
+"对服务不满意？":["Not happy with the service?","サービスにご不満ですか？"],
+"预约查询码":["Booking code","予約コード"],
+"投诉原因":["Reason for complaint","苦情の理由"],
+"提交投诉":["Submit complaint","苦情を送信"],
+"运营后台登录":["Operator login","運営ログイン"],
+"运营令牌（ADMIN_TOKEN）":["Operator token (ADMIN_TOKEN)","運営トークン（ADMIN_TOKEN）"],
+"进入后台":["Enter dashboard","管理画面へ"],
+"概览":["Overview","概要"],
+"入驻审核":["Application review","登録審査"],
+"预约管理":["Bookings","予約管理"],
+"投诉记录":["Complaints","苦情記録"],
+"陪伴指南":["Companionship guide","寄り添いガイド"],
+"入驻指南":["Joining guide","登録ガイド"],
+"关于我们":["About us","私たちについて"],
+"隐私说明":["Privacy","プライバシー"],
+"岁":[" y/o","歳"],
+"查看并预约":["View & book","見て予約する"],
+"已选择这位大叔":["This uncle is selected","このおじさんを選択中"],
+"加载失败：":["Failed to load: ","読み込みに失敗しました："],
+"预约提交成功，金额":["Booking submitted. Amount: ","予約を受け付けました。金額："],
+"（确认后付款）。请保存查询码：":[" (pay after confirmation). Save your code:","（確認後にお支払い）。コードを保存してください："],
+"凭此码在「我的」里查进度，丢了无法找回。":["Use this code under \"My page\" to track progress. It cannot be recovered if lost.","このコードで「マイページ」から進捗を確認できます。紛失すると復旧できません。"],
+"提交失败：":["Submission failed: ","送信に失敗しました："],
+"照片超过 2MB":["Photo exceeds 2MB","写真が2MBを超えています"],
+"申请提交成功，等待运营审核。请保存查询码：":["Application submitted — awaiting operator review. Save your code:","申請を受け付けました。運営の審査をお待ちください。コードを保存してください："],
+"预约大叔：":["Booked uncle: ","予約したおじさん："],
+"状态：":["Status: ","ステータス："],
+"时长":["Duration","時間"],
+"小时":["hour(s)","時間"],
+"金额":["Amount","金額"],
+"候选时间：":["Candidate times: ","候補時間："],
+"地点：":["Place: ","場所："],
+"确认时间：":["Confirmed at: ","確認日時："],
+"入驻申请：":["Application: ","登録申請："],
+"查询失败：":["Lookup failed: ","確認に失敗しました："],
+"投诉已收到，运营会跟进处理。":["Complaint received. The operator will follow up.","苦情を受け付けました。運営が対応します。"],
+"令牌不正确":["Incorrect token","トークンが正しくありません"],
+"待确认":["Pending","確認待ち"],
+"已确认":["Confirmed","確認済み"],
+"已完成":["Completed","完了"],
+"已取消":["Cancelled","キャンセル済み"],
+"已通过":["Approved","承認済み"],
+"已驳回":["Rejected","却下"],
+"已暂停":["Paused","一時停止"],
+"待审核入驻":["Pending applications","審査待ち申請"],
+"在架大叔":["Listed uncles","掲載中おじさん"],
+"待确认预约":["Pending bookings","確認待ち予約"],
+"营收":["Revenue","売上"],
+"投诉":["complaints","苦情"],
+"次":["times","回"],
+"联系：":["Contact: ","連絡先："],
+"通过上架":["Approve & list","承認して掲載"],
+"驳回":["Reject","却下"],
+"暂停":["Pause","一時停止"],
+"恢复":["Resume","再開"],
+"暂无申请":["No applications yet","申請はまだありません"],
+"需求：":["Request: ","要望："],
+"时间：":["Time: ","時間："],
+"确认":["Confirm","確認"],
+"完成":["Complete","完了"],
+"取消":["Cancel","キャンセル"],
+"暂无预约":["No bookings yet","予約はまだありません"],
+"大叔":["Uncle","おじさん"],
+"暂无投诉":["No complaints yet","苦情はまだありません"]
+};
+const PH={
+"f-city":["城市，如：温州","City, e.g. Wenzhou","都市（例：温州）"],
+"f-tag":["擅长，如：职场咨询","Strength, e.g. career advice","得意分野（例：仕事相談）"],
+"f-q":["关键词","Keyword","キーワード"],
+"b-name":["如：小林","e.g. Alex","例：田中"],
+"b-need":["如：最近工作压力大，想找人聊聊职业规划","e.g. Work has been stressful lately; I'd like to talk through my career plans","例：最近仕事のストレスが大きく、キャリアについて話したい"],
+"b-t1":["如：周六 14:00","e.g. Sat 14:00","例：土曜 14:00"],
+"b-t2":["如：周六 16:00","e.g. Sat 16:00","例：土曜 16:00"],
+"b-t3":["如：周日 10:00","e.g. Sun 10:00","例：日曜 10:00"],
+"b-place":["如：市图书馆一楼咖啡区","e.g. Café on the 1st floor of the city library","例：市立図書館1階のカフェ"],
+"b-contact":["手机号或微信号","Phone or WeChat ID","電話番号またはWeChat ID"],
+"a-nick":["如：老陈","e.g. Uncle Chen","例：田中のおじさん"],
+"a-city":["如：温州","e.g. Wenzhou","例：温州"],
+"a-tags":["如：职场咨询, 钓鱼, 陪看球","e.g. career advice, fishing, watching games","例：仕事相談、釣り、スポーツ観戦"],
+"a-intro":["简单介绍你的经历与能提供的陪伴","Briefly introduce your experience and the company you can offer","あなたの経験と、提供できる寄り添いを簡単にご紹介ください"],
+"a-contact":["手机号或微信号","Phone or WeChat ID","電話番号またはWeChat ID"],
+"q-code":["如：AB3K9XZ7PQ2M","e.g. AB3K9XZ7PQ2M","例：AB3K9XZ7PQ2M"]
+};
+
+const KO={
+"出租大叔":"아저씨 렌탈",
+"找个阅历丰富的大叔，陪你聊聊人生":"경험 많은 아저씨와 인생 이야기를 나눠보세요",
+"首页":"홈",
+"找大叔":"아저씨 찾기",
+"大叔入驻":"아저씨 등록",
+"我的":"마이페이지",
+"运营后台":"운영 관리",
+"找个大叔，":"아저씨와, ",
+"聊聊人生":"인생 이야기를",
+"职场卡住了、心事没处说、一个人吃饭没意思——找一位阅历丰富的大叔，喝杯茶，聊聊。低压力，不评判，像一位邻家老哥。":"직장에서 막혔거나, 고민을 털어놓을 곳이 없거나, 혼밥이 지겨울 때 — 경험 많은 아저씨와 차 한잔하며 이야기 나눠보세요. 부담 없이, 판단 없이, 옆집 형처럼요.",
+"不是约会，是陪伴 · 只在公共场所见面":"데이트가 아닌 동행입니다 · 공공장소에서만 만나요",
+"大叔陪喝茶聊天":"차를 마시며 이야기 나누는 아저씨",
+"氛围示意图":"분위기 이미지",
+"我是大叔，想入驻":"저는 아저씨예요, 등록하고 싶어요",
+"🛡 公共场所见面":"🛡 공공장소에서 만나요",
+"✓ 实名审核上架":"✓ 본인 확인·심사 완료",
+"⚖ 投诉3次自动下架":"⚖ 민원 3회 시 자동 내림",
+"💬 健康陪伴守则":"💬 건강한 동행 규칙",
+"三步，约到一位大叔":"3단계로 아저씨 예약하기",
+"流程写死在系统里，信任先行":"시스템으로 정해진 절차, 신뢰가 먼저입니다",
+"选大叔":"선택하기",
+"按城市、话题看大叔资料：年龄、阅历、擅长聊什么，挑一位合眼缘的。":"도시와 주제로 아저씨 프로필을 보세요: 나이, 경험, 잘하는 이야기. 마음에 드는 분을 고르세요.",
+"提交预约":"예약하기",
+"写下想聊的事，给出 3 个候选时间，选一个公共场所见面点。提交免费，得到查询码随时查进度。":"나누고 싶은 이야기를 적고, 후보 시간 3개를 제시하고, 공공장소 만남 장소를 고르세요. 신청은 무료이며 조회 코드로 진행 상황을 확인할 수 있습니다.",
+"确认后见面":"확인 후 만나기",
+"运营确认后联系付款，¥99/小时。咖啡馆、茶馆、公园——只在公共场所。":"운영자가 확인 후 결제 연락을 드립니다. 시간당 ¥99. 카페, 찻집, 공원 등 공공장소에서만 만나요.",
+"大叔能陪你做什么":"아저씨와 무엇을 할 수 있나요",
+"卖的不是「租个人」，是「不孤单的空间」":"사람을 빌리는 게 아니라, 외롭지 않은 시간을",
+"倾诉聊天":"고민 털어놓기",
+"心事说给一个不评判你的人听，说完就轻了。":"판단하지 않는 사람에게 고민을 말하면 마음이 가벼워집니다.",
+"人生咨询":"인생 상담",
+"职场、家庭、转行——听听过来人的看法。":"직장, 가정, 이직 — 먼저 겪어본 사람의 이야기를 들어보세요.",
+"陪吃饭散步":"식사와 산책",
+"一个人吃饭没意思，散步缺个伴。":"혼밥은 재미없고, 산책에도 동반자가 필요하죠.",
+"陪看演出":"공연 관람",
+"话剧、展览、球赛，有人一起聊才尽兴。":"연극, 전시, 스포츠 경기 — 함께 이야기할 사람이 있으면 더 즐겁습니다.",
+"价格透明，不藏着掖着":"투명한 가격, 숨은 비용 없음",
+"/ 小时 · 统一价":"/ 시간 · 정액",
+"预约提交":"예약 신청",
+"免费":"무료",
+"付款时机":"결제 시점",
+"运营确认后":"운영자 확인 후",
+"交通、餐饮、门票":"교통·식사·입장료",
+"客户另付":"고객 부담",
+"见面地点":"만남 장소",
+"公共场所":"공공장소",
+"首批大叔招募中":"1기 아저씨 모집 중",
+"列表为空，是因为我们只上架审核通过的真人":"심사를 통과한 실존 인물만 등록하기 때문에 목록이 비어 있습니다",
+"👴 第一批大叔正在审核":"👴 1기 아저씨 심사 중",
+"35 岁以上、阅历真实、愿意倾听——通过审核的大叔会陆续上架。":"35세 이상, 실제 경험이 풍부하고 잘 들어주는 분들 — 심사를 통과한 아저씨가 차례로 등록됩니다.",
+"想预约？先去「找大叔」看看，上架后即可预约。":"예약하고 싶으신가요? '아저씨 찾기'를 확인하세요. 등록 후 바로 예약할 수 있습니다.",
+"申请当大叔":"아저씨로 신청하기",
+"看看大叔列表":"아저씨 목록 보기",
+"健康陪伴守则":"건강한 동행 규칙",
+"服务内容限于：聊天倾听、人生与职场咨询、陪吃饭、散步、看演出、逛展览等健康陪伴。":"서비스는 건강한 동행에 한정됩니다: 대화와 경청, 인생·직장 상담, 식사, 산책, 공연 관람, 전시 관람 등.",
+"见面地点须为公共场所；请勿约定私下见面或交换联系方式（手机号、社交账号）。":"만남은 공공장소에서만 가능합니다. 개인적인 만남 약속이나 연락처(전화번호, SNS 계정) 교환은 금지입니다.",
+"禁止违法、危险、推销与任何不当请求；大叔有权拒绝并终止服务。":"불법·위험 행위, 영업 행위, 부적절한 요구는 금지됩니다. 아저씨는 거절하고 서비스를 종료할 수 있습니다.",
+"每位大叔都经过运营审核；投诉满三次自动下架。":"모든 아저씨는 운영자 심사를 거칩니다. 민원 3회 시 자동 내림됩니다.",
+"未满 18 岁不得预约。":"만 18세 미만은 예약할 수 없습니다.",
+"常见问题":"자주 묻는 질문",
+"这是约会服务吗？":"데이트 서비스인가요?",
+"不是。出租大叔提供的是聊天、倾听、人生咨询等健康陪伴，只在公共场所见面，禁止私下约定与交换联系方式。":"아닙니다. 아저씨 렌탈은 대화, 경청, 인생 상담 등 건강한 동행을 제공합니다. 공공장소에서만 만나며, 개인 약속과 연락처 교환은 금지입니다.",
+"安全吗？":"안전한가요?",
+"大叔需经运营审核才能上架；见面地点在预约时就定为公共场所；投诉满 3 次自动下架。详见":"아저씨는 운영자 심사를 통과해야 등록됩니다. 만남 장소는 예약 시 공공장소로 정해지며, 민원 3회 시 자동 내림됩니다. 자세한 내용은 ",
+"安全守则":"안전 규칙",
+"。":"을 참고하세요.",
+"多少钱？怎么付？":"가격과 결제 방법은?",
+"¥99/小时统一价。提交预约免费，运营确认后再联系付款；交通、餐饮等费用另付。更多问题见":"시간당 ¥99 정액입니다. 예약 신청은 무료이며, 운영자 확인 후 결제 연락을 드립니다. 교통·식사 비용은 별도입니다. 자세한 내용은 ",
+"筛选":"필터",
+"暂时没有符合条件的大叔。首批大叔正在招募审核中，敬请期待。":"조건에 맞는 아저씨가 아직 없습니다. 1기 아저씨는 모집·심사 중이니 조금만 기다려주세요.",
+"← 返回列表":"← 목록으로 돌아가기",
+"预约这位大叔":"이 아저씨 예약하기",
+"你的称呼":"이름",
+"想聊什么 / 需要什么陪伴":"어떤 이야기를 나누고 싶나요 / 어떤 동행이 필요한가요",
+"时长（小时）":"시간 (시간 단위)",
+"候选时间 1（必填）":"후보 시간 1 (필수)",
+"候选时间 2":"후보 시간 2",
+"候选时间 3":"후보 시간 3",
+"见面地点（公共场所）":"만남 장소 (공공장소)",
+"联系方式（仅运营可见，用于确认预约）":"연락처 (운영자만 확인, 예약 확인용)",
+"提交不扣款；运营确认后联系你付款。交通、餐饮、门票等实费另付。":"신청 시 결제되지 않습니다. 운영자 확인 후 결제 연락을 드립니다. 교통·식사·입장료는 별도입니다.",
+"提交预约":"예약 신청하기",
+"大叔入驻申请":"아저씨 등록 신청",
+"35 岁以上、阅历丰富、乐于倾听的男性朋友欢迎申请。审核通过后上架展示；投诉满三次自动下架。":"35세 이상, 경험이 풍부하고 잘 들어주는 남성분들의 신청을 환영합니다. 심사 통과 후 등록되며, 민원 3회 시 자동 내림됩니다.",
+"昵称":"닉네임",
+"年龄（35 岁以上）":"나이 (35세 이상)",
+"城市":"도시",
+"擅长标签（逗号分隔）":"특기 태그 (쉼표 구분)",
+"经历介绍":"경험 소개",
+"照片（可选，≤2MB，jpg/png/webp）":"사진 (선택, 2MB 이하, jpg/png/webp)",
+"联系方式（仅运营可见）":"연락처 (운영자만 확인)",
+"提交申请":"신청하기",
+"凭查询码查进度":"코드로 진행 상황 확인",
+"12 位查询码（预约或入驻申请提交时发放）":"12자리 코드 (예약·신청 시 발급)",
+"查询":"조회",
+"对服务不满意？":"서비스에 불만이 있으신가요?",
+"预约查询码":"예약 코드",
+"投诉原因":"민원 사유",
+"提交投诉":"민원 제출",
+"运营后台登录":"운영자 로그인",
+"运营令牌（ADMIN_TOKEN）":"운영자 토큰 (ADMIN_TOKEN)",
+"进入后台":"관리 화면으로",
+"概览":"개요",
+"入驻审核":"등록 심사",
+"预约管理":"예약 관리",
+"投诉记录":"민원 기록",
+"陪伴指南":"동행 가이드",
+"入驻指南":"등록 가이드",
+"关于我们":"회사 소개",
+"隐私说明":"개인정보 안내",
+"岁":"세",
+"查看并预约":"보고 예약하기",
+"已选择这位大叔":"이 아저씨를 선택했어요",
+"加载失败：":"불러오기 실패: ",
+"预约提交成功，金额":"예약이 접수되었습니다. 금액: ",
+"（确认后付款）。请保存查询码：":" (확인 후 결제). 조회 코드를 저장하세요:",
+"凭此码在「我的」里查进度，丢了无法找回。":"이 코드로 '마이페이지'에서 진행 상황을 확인할 수 있습니다. 분실 시 복구할 수 없습니다.",
+"提交失败：":"제출 실패: ",
+"照片超过 2MB":"사진이 2MB를 초과합니다",
+"申请提交成功，等待运营审核。请保存查询码：":"신청이 접수되었습니다. 운영자 심사를 기다려주세요. 조회 코드를 저장하세요:",
+"预约大叔：":"예약한 아저씨: ",
+"状态：":"상태: ",
+"时长":"시간",
+"小时":"시간",
+"金额":"금액",
+"候选时间：":"후보 시간: ",
+"地点：":"장소: ",
+"确认时间：":"확인 일시: ",
+"入驻申请：":"등록 신청: ",
+"查询失败：":"조회 실패: ",
+"投诉已收到，运营会跟进处理。":"민원이 접수되었습니다. 운영자가 처리하겠습니다.",
+"令牌不正确":"토큰이 올바르지 않습니다",
+"待确认":"확인 대기",
+"已确认":"확인 완료",
+"已完成":"완료",
+"已取消":"취소됨",
+"已通过":"승인됨",
+"已驳回":"반려됨",
+"已暂停":"일시중지",
+"待审核入驻":"심사 대기 신청",
+"在架大叔":"등록된 아저씨",
+"待确认预约":"확인 대기 예약",
+"营收":"매출",
+"投诉":"민원",
+"次":"회",
+"联系：":"연락처: ",
+"通过上架":"승인 후 등록",
+"驳回":"반려",
+"暂停":"일시중지",
+"恢复":"재개",
+"暂无申请":"신청이 아직 없습니다",
+"需求：":"요청: ",
+"时间：":"시간: ",
+"确认":"확인",
+"完成":"완료",
+"取消":"취소",
+"暂无预约":"예약이 아직 없습니다",
+"大叔":"아저씨",
+"暂无投诉":"민원이 아직 없습니다"
+};
+const KOPH={"f-city":"도시 (예: 원저우)","f-tag":"특기 (예: 직장 상담)","f-q":"키워드","b-name":"예: 김민준","b-need":"예: 요즘 업무 스트레스가 커서 커리어 계획을 이야기하고 싶어요","b-t1":"예: 토요일 14:00","b-t2":"예: 토요일 16:00","b-t3":"예: 일요일 10:00","b-place":"예: 시립도서관 1층 카페","b-contact":"전화번호 또는 위챗 ID","a-nick":"예: 김 아저씨","a-city":"예: 원저우","a-tags":"예: 직장 상담, 낚시, 스포츠 관람","a-intro":"경험과 제공할 수 있는 동행을 간단히 소개해 주세요","a-contact":"전화번호 또는 위챗 ID","q-code":"예: AB3K9XZ7PQ2M"};
+const TITLES={zh:"出租大叔 · 找个大叔，聊聊人生",en:"Ossan Rental · Find an uncle, talk about life",ja:"おっさんレンタル · おじさんと、人生を語ろう",ko:"아저씨 렌탈 · 아저씨와 인생 이야기를"};
+const METAS={zh:"出租大叔：健康陪伴服务。35岁以上大叔入驻审核上架，陪聊天、倾听、人生咨询、陪吃饭散步，¥99/小时，公共场所见面，确认后付款。",en:"Ossan Rental: healthy companionship. Reviewed uncles aged 35+ for conversation, listening, life advice, meals and walks. ¥99/hour, public places only, pay after confirmation.",ja:"おっさんレンタル：健康的な寄り添いサービス。審査済みの35歳以上のおじさんが、会話、傾聴、人生相談、食事や散歩にお付き合いします。1時間¥99、公共の場所のみ、確認後にお支払い。",ko:"아저씨 렌탈: 건강한 동행 서비스. 심사를 통과한 35세 이상 아저씨가 대화, 경청, 인생 상담, 식사와 산책을 함께합니다. 시간당 ¥99, 공공장소에서만 만나며 확인 후 결제합니다."};
+const PAGES=["guide","safety","join-guide","faq","about","privacy"];
+let LANG=localStorage.getItem('ossanLang')||(navigator.language.startsWith('ja')?'ja':navigator.language.startsWith('ko')?'ko':navigator.language.startsWith('en')?'en':'zh');
+const origText=new WeakMap();
+function t(zh){if(LANG==='zh')return zh;if(LANG==='ko')return KO[zh]||zh;const d=DICT[zh];if(!d)return zh;return LANG==='en'?d[0]:d[1]}
+function st(s){return t(ST[s]||s)}
+function applyLang(){
+ document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
+ document.title=TITLES[LANG];
+ const md=document.querySelector('meta[name="description"]');if(md)md.content=METAS[LANG];
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;const tag=p.tagName;if(tag==='SCRIPT'||tag==='STYLE')return NodeFilter.FILTER_REJECT;if(p.closest('.langsw'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const n of nodes){if(!origText.has(n))origText.set(n,n.nodeValue);const orig=origText.get(n);const core=orig.trim();if(!core)continue;const d=DICT[core];const kv=KO[core];if(d||kv){const lead=orig.slice(0,orig.indexOf(core));const trail=orig.slice(orig.indexOf(core)+core.length);n.nodeValue=lead+(LANG==='zh'?core:(LANG==='ko'?(kv||core):(LANG==='en'?d[0]:d[1])))+trail}}
+ for(const id in PH){const el=$(id);if(el)el.placeholder=LANG==='ko'?(KOPH[id]||PH[id][0]):PH[id][LANG==='zh'?0:(LANG==='en'?1:2)]}
+ document.querySelectorAll('a[href^="/"]').forEach(a=>{const path=a.getAttribute('href').replace(/^\/(en|ja)\//,'/');const name=path.slice(1);if(PAGES.includes(name))a.setAttribute('href',LANG==='zh'?path:'/'+LANG+path);else if(path==='/')a.setAttribute('href','/')});
+ const img=document.querySelector('.hero img');if(img)img.alt=t('大叔陪喝茶聊天');
+ document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('lon',b.dataset.lang===LANG));
+}
+function setLang(l){LANG=l;localStorage.setItem('ossanLang',l);applyLang();if(!$('v-find').classList.contains('hidden'))loadUncles();if(curUncle&&!$('v-detail').classList.contains('hidden'))$('detail-box').innerHTML=uncleCard(curUncle,t('已选择这位大叔'));if(admToken&&!$('admin-panel').classList.contains('hidden'))loadAdmin().catch(()=>{})}
+document.querySelectorAll('.langsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
 const ST={pending:'待确认',confirmed:'已确认',completed:'已完成',cancelled:'已取消',approved:'已通过',rejected:'已驳回',paused:'已暂停'};
 let curUncle=null;
 function go(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['home','find','detail','join','mine','admin'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));if(v==='find')loadUncles();window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 async function api(path,opts){const r=await fetch(path,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
-function uncleCard(u){return `<div class="card uncle">${u.hasPhoto?`<img src="/api/photo/${u.id}" alt="">`:'<div class="ph">🧔</div>'}<h3>${esc(u.nickname)} · ${esc(u.age)}岁 · ${esc(u.city)}</h3><div>${u.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p class="muted">${esc(u.intro)}</p><button class="primary" onclick="openUncle(${u.id})">查看并预约</button></div>`}
-async function loadUncles(){const p=new URLSearchParams();if($('f-city').value)p.set('city',$('f-city').value);if($('f-tag').value)p.set('tag',$('f-tag').value);if($('f-q').value)p.set('q',$('f-q').value);try{const j=await api('/api/uncles?'+p);$('uncle-list').innerHTML=j.uncles.map(uncleCard).join('');$('uncle-empty').classList.toggle('hidden',j.uncles.length>0)}catch(e){$('uncle-list').innerHTML='<p class="err">加载失败：'+esc(e.message)+'</p>'}}
-async function openUncle(id){try{const j=await api('/api/uncles/'+id);curUncle=j.uncle;$('detail-box').innerHTML=uncleCard(j.uncle).replace('查看并预约','已选择这位大叔');go('detail')}catch(e){alert('加载失败：'+e.message)}}
-async function submitBooking(){if(!curUncle)return;const body={uncleId:curUncle.id,clientName:$('b-name').value,need:$('b-need').value,hours:+$('b-hours').value,time1:$('b-t1').value,time2:$('b-t2').value,time3:$('b-t3').value,place:$('b-place').value,contact:$('b-contact').value};try{const j=await api('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('b-result').innerHTML=`<p class="ok">预约提交成功，金额 ¥${j.price}（确认后付款）。请保存查询码：</p><div class="code">${esc(j.code)}</div><p class="muted">凭此码在「我的」里查进度，丢了无法找回。</p>`}catch(e){$('b-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
-function readPhoto(){return new Promise(res=>{const f=$('a-photo').files[0];if(!f)return res(null);if(f.size>2*1024*1024)return res({error:'照片超过 2MB'});const r=new FileReader();r.onload=()=>res({mime:f.type,data:String(r.result).split(',')[1]});r.readAsDataURL(f)})}
-async function submitApply(){const photo=await readPhoto();if(photo&&photo.error){$('a-result').innerHTML='<p class="err">'+esc(photo.error)+'</p>';return}const body={nickname:$('a-nick').value,age:+$('a-age').value,city:$('a-city').value,tags:$('a-tags').value,intro:$('a-intro').value,contact:$('a-contact').value,photo};try{const j=await api('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('a-result').innerHTML=`<p class="ok">申请提交成功，等待运营审核。请保存查询码：</p><div class="code">${esc(j.code)}</div>`}catch(e){$('a-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
-async function submitQuery(){try{const j=await api('/api/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('q-code').value})});if(j.kind==='booking'){const b=j.booking;$('q-result').innerHTML=`<div class="card"><p>预约大叔：${esc(b.uncle_name)}（${esc(b.uncle_city)}）</p><p>状态：<span class="st ${esc(b.status)}">${esc(ST[b.status]||b.status)}</span></p><p>时长 ${esc(b.hours)} 小时 · 金额 ¥${esc(b.price)}</p><p>候选时间：${esc(b.time1)} ${esc(b.time2)} ${esc(b.time3)}</p><p>地点：${esc(b.place)}</p>${b.confirmed_at?'<p>确认时间：'+esc(b.confirmed_at)+'</p>':''}</div>`}else{const a=j.application;$('q-result').innerHTML=`<div class="card"><p>入驻申请：${esc(a.nickname)}（${esc(a.city)}）</p><p>状态：<span class="st ${esc(a.status)}">${esc(ST[a.status]||a.status)}</span></p></div>`}}catch(e){$('q-result').innerHTML='<p class="err">查询失败：'+esc(e.message)+'</p>'}}
-async function submitComplaint(){try{await api('/api/complaint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('c-code').value,reason:$('c-reason').value})});$('c-result').innerHTML='<p class="ok">投诉已收到，运营会跟进处理。</p>'}catch(e){$('c-result').innerHTML='<p class="err">提交失败：'+esc(e.message)+'</p>'}}
+function uncleCard(u,btn){return `<div class="card uncle">${u.hasPhoto?`<img src="/api/photo/${u.id}" alt="">`:'<div class="ph">🧔</div>'}<h3>${esc(u.nickname)} · ${esc(u.age)}${t('岁')} · ${esc(u.city)}</h3><div>${u.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><p class="muted">${esc(u.intro)}</p><button class="primary" onclick="openUncle(${u.id})">${btn||t('查看并预约')}</button></div>`}
+async function loadUncles(){const p=new URLSearchParams();if($('f-city').value)p.set('city',$('f-city').value);if($('f-tag').value)p.set('tag',$('f-tag').value);if($('f-q').value)p.set('q',$('f-q').value);try{const j=await api('/api/uncles?'+p);$('uncle-list').innerHTML=j.uncles.map(uncleCard).join('');$('uncle-empty').classList.toggle('hidden',j.uncles.length>0)}catch(e){$('uncle-list').innerHTML='<p class="err">'+t('加载失败：')+esc(e.message)+'</p>'}}
+async function openUncle(id){try{const j=await api('/api/uncles/'+id);curUncle=j.uncle;$('detail-box').innerHTML=uncleCard(j.uncle,t('已选择这位大叔'));go('detail')}catch(e){alert(t('加载失败：')+e.message)}}
+async function submitBooking(){if(!curUncle)return;const body={uncleId:curUncle.id,clientName:$('b-name').value,need:$('b-need').value,hours:+$('b-hours').value,time1:$('b-t1').value,time2:$('b-t2').value,time3:$('b-t3').value,place:$('b-place').value,contact:$('b-contact').value};try{const j=await api('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('b-result').innerHTML=`<p class="ok">${t('预约提交成功，金额')} ¥${j.price}${t('（确认后付款）。请保存查询码：')}</p><div class="code">${esc(j.code)}</div><p class="muted">${t('凭此码在「我的」里查进度，丢了无法找回。')}</p>`}catch(e){$('b-result').innerHTML='<p class="err">'+t('提交失败：')+esc(e.message)+'</p>'}}
+function readPhoto(){return new Promise(res=>{const f=$('a-photo').files[0];if(!f)return res(null);if(f.size>2*1024*1024)return res({error:t('照片超过 2MB')});const r=new FileReader();r.onload=()=>res({mime:f.type,data:String(r.result).split(',')[1]});r.readAsDataURL(f)})}
+async function submitApply(){const photo=await readPhoto();if(photo&&photo.error){$('a-result').innerHTML='<p class="err">'+esc(photo.error)+'</p>';return}const body={nickname:$('a-nick').value,age:+$('a-age').value,city:$('a-city').value,tags:$('a-tags').value,intro:$('a-intro').value,contact:$('a-contact').value,photo};try{const j=await api('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('a-result').innerHTML=`<p class="ok">${t('申请提交成功，等待运营审核。请保存查询码：')}</p><div class="code">${esc(j.code)}</div>`}catch(e){$('a-result').innerHTML='<p class="err">'+t('提交失败：')+esc(e.message)+'</p>'}}
+async function submitQuery(){try{const j=await api('/api/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('q-code').value})});if(j.kind==='booking'){const b=j.booking;$('q-result').innerHTML=`<div class="card"><p>${t('预约大叔：')}${esc(b.uncle_name)}（${esc(b.uncle_city)}）</p><p>${t('状态：')}<span class="st ${esc(b.status)}">${esc(st(b.status))}</span></p><p>${t('时长')} ${esc(b.hours)} ${t('小时')} · ${t('金额')} ¥${esc(b.price)}</p><p>${t('候选时间：')}${esc(b.time1)} ${esc(b.time2)} ${esc(b.time3)}</p><p>${t('地点：')}${esc(b.place)}</p>${b.confirmed_at?'<p>'+t('确认时间：')+esc(b.confirmed_at)+'</p>':''}</div>`}else{const a=j.application;$('q-result').innerHTML=`<div class="card"><p>${t('入驻申请：')}${esc(a.nickname)}（${esc(a.city)}）</p><p>${t('状态：')}<span class="st ${esc(a.status)}">${esc(st(a.status))}</span></p></div>`}}catch(e){$('q-result').innerHTML='<p class="err">'+t('查询失败：')+esc(e.message)+'</p>'}}
+async function submitComplaint(){try{await api('/api/complaint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('c-code').value,reason:$('c-reason').value})});$('c-result').innerHTML='<p class="ok">'+t('投诉已收到，运营会跟进处理。')+'</p>'}catch(e){$('c-result').innerHTML='<p class="err">'+t('提交失败：')+esc(e.message)+'</p>'}}
 // admin
 let admToken=sessionStorage.getItem('admToken')||'';
 async function adm(path,opts={}){opts.headers={...(opts.headers||{}),'x-admin-token':admToken};return api(path,opts)}
-async function adminLogin(){admToken=$('adm-token').value;try{await adm('/api/admin/overview');sessionStorage.setItem('admToken',admToken);$('admin-login').classList.add('hidden');$('admin-panel').classList.remove('hidden');loadAdmin()}catch(e){$('adm-login-msg').innerHTML='<p class="err">令牌不正确</p>'}}
-async function loadAdmin(){const o=await adm('/api/admin/overview');const v=o.overview;$('adm-overview').innerHTML=`<p>待审核入驻 ${v.pending_apps} · 在架大叔 ${v.approved_uncles} · 待确认预约 ${v.pending_bookings} · 已完成 ${v.completed_bookings} · 营收 ¥${v.revenue}</p>`;
-const a=await adm('/api/admin/applications');$('adm-apps').innerHTML=a.applications.length?a.applications.map(u=>`<div class="card"><b>${esc(u.nickname)}</b> ${esc(u.age)}岁 · ${esc(u.city)} · 投诉 ${esc(u.complaints)} 次 <span class="st ${esc(u.status)}">${esc(ST[u.status]||u.status)}</span><p class="muted">${esc(u.tags)}<br>${esc(u.intro)}<br>联系：${esc(u.contact)}</p><div class="row"><button class="ghost" onclick="appAct(${u.id},'approve')">通过上架</button><button class="ghost" onclick="appAct(${u.id},'reject')">驳回</button><button class="ghost" onclick="appAct(${u.id},'pause')">暂停</button><button class="ghost" onclick="appAct(${u.id},'resume')">恢复</button></div></div>`).join(''):'<p class="muted">暂无申请</p>';
-const b=await adm('/api/admin/bookings');$('adm-bookings').innerHTML=b.bookings.length?b.bookings.map(x=>`<div class="card"><b>${esc(x.client_name)}</b> → ${esc(x.uncle_name)} · ¥${esc(x.price)} <span class="st ${esc(x.status)}">${esc(ST[x.status]||x.status)}</span><p class="muted">需求：${esc(x.need)}<br>时间：${esc(x.time1)} ${esc(x.time2)} ${esc(x.time3)} · 地点：${esc(x.place)}<br>联系：${esc(x.contact)}</p><div class="row"><button class="ghost" onclick="bkAct(${x.id},'confirm')">确认</button><button class="ghost" onclick="bkAct(${x.id},'complete')">完成</button><button class="ghost" onclick="bkAct(${x.id},'cancel')">取消</button></div></div>`).join(''):'<p class="muted">暂无预约</p>';
-const c=await adm('/api/admin/complaints');$('adm-complaints').innerHTML=c.complaints.length?c.complaints.map(x=>`<p>大叔 ${esc(x.uncle_name)}：${esc(x.reason)} <span class="muted">${esc(x.created_at)}</span></p>`).join(''):'<p class="muted">暂无投诉</p>'}
+async function adminLogin(){admToken=$('adm-token').value;try{await adm('/api/admin/overview');sessionStorage.setItem('admToken',admToken);$('admin-login').classList.add('hidden');$('admin-panel').classList.remove('hidden');loadAdmin()}catch(e){$('adm-login-msg').innerHTML='<p class="err">'+t('令牌不正确')+'</p>'}}
+async function loadAdmin(){const o=await adm('/api/admin/overview');const v=o.overview;$('adm-overview').innerHTML=`<p>${t('待审核入驻')} ${v.pending_apps} · ${t('在架大叔')} ${v.approved_uncles} · ${t('待确认预约')} ${v.pending_bookings} · ${t('已完成')} ${v.completed_bookings} · ${t('营收')} ¥${v.revenue}</p>`;
+const a=await adm('/api/admin/applications');$('adm-apps').innerHTML=a.applications.length?a.applications.map(u=>`<div class="card"><b>${esc(u.nickname)}</b> ${esc(u.age)}${t('岁')} · ${esc(u.city)} · ${t('投诉')} ${esc(u.complaints)} ${t('次')} <span class="st ${esc(u.status)}">${esc(st(u.status))}</span><p class="muted">${esc(u.tags)}<br>${esc(u.intro)}<br>${t('联系：')}${esc(u.contact)}</p><div class="row"><button class="ghost" onclick="appAct(${u.id},'approve')">${t('通过上架')}</button><button class="ghost" onclick="appAct(${u.id},'reject')">${t('驳回')}</button><button class="ghost" onclick="appAct(${u.id},'pause')">${t('暂停')}</button><button class="ghost" onclick="appAct(${u.id},'resume')">${t('恢复')}</button></div></div>`).join(''):'<p class="muted">'+t('暂无申请')+'</p>';
+const b=await adm('/api/admin/bookings');$('adm-bookings').innerHTML=b.bookings.length?b.bookings.map(x=>`<div class="card"><b>${esc(x.client_name)}</b> → ${esc(x.uncle_name)} · ¥${esc(x.price)} <span class="st ${esc(x.status)}">${esc(st(x.status))}</span><p class="muted">${t('需求：')}${esc(x.need)}<br>${t('时间：')}${esc(x.time1)} ${esc(x.time2)} ${esc(x.time3)} · ${t('地点：')}${esc(x.place)}<br>${t('联系：')}${esc(x.contact)}</p><div class="row"><button class="ghost" onclick="bkAct(${x.id},'confirm')">${t('确认')}</button><button class="ghost" onclick="bkAct(${x.id},'complete')">${t('完成')}</button><button class="ghost" onclick="bkAct(${x.id},'cancel')">${t('取消')}</button></div></div>`).join(''):'<p class="muted">'+t('暂无预约')+'</p>';
+const c=await adm('/api/admin/complaints');$('adm-complaints').innerHTML=c.complaints.length?c.complaints.map(x=>`<p>${t('大叔')} ${esc(x.uncle_name)}：${esc(x.reason)} <span class="muted">${esc(x.created_at)}</span></p>`).join(''):'<p class="muted">'+t('暂无投诉')+'</p>'}
 async function appAct(id,act){await adm(`/api/admin/applications/${id}/${act}`,{method:'POST'});loadAdmin()}
 async function bkAct(id,act){await adm(`/api/admin/bookings/${id}/${act}`,{method:'POST'});loadAdmin()}
 if(admToken){$('admin-login').classList.add('hidden');$('admin-panel').classList.remove('hidden');loadAdmin().catch(()=>{})}
+applyLang();
 </script>
 <footer style="max-width:720px;margin:32px auto 24px;padding:16px;text-align:center;color:#8a7f72;font-size:13px;line-height:2">
 <a href="/guide" style="color:#8a7f72">陪伴指南</a> · <a href="/safety" style="color:#8a7f72">安全守则</a> · <a href="/join-guide" style="color:#8a7f72">入驻指南</a> · <a href="/faq" style="color:#8a7f72">常见问题</a> · <a href="/about" style="color:#8a7f72">关于我们</a> · <a href="/privacy" style="color:#8a7f72">隐私说明</a>
