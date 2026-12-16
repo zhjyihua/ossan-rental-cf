@@ -33,6 +33,36 @@ button.ghost{background:#fff;border:1px solid var(--line);padding:8px 14px;borde
 .hidden{display:none}h2{margin:18px 0 8px}ul{padding-left:20px;line-height:1.9}
 .err{color:var(--bad)}.ok{color:var(--ok)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+
+.hero{background:linear-gradient(135deg,#f7e8d3,#fdf8f1);border-radius:18px;padding:26px 20px;margin:12px 0}
+.hero h2{font-size:30px;margin:0 0 10px;line-height:1.3}
+.hero h2 em{color:var(--accent);font-style:normal}
+.hero .sub{color:#6b5540;line-height:1.8;font-size:15px}
+.clarify{display:inline-block;background:#fff;border:1px solid #f0d9b8;color:#b45a1f;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-top:12px}
+.hero img{width:100%;border-radius:14px;margin-top:16px;display:block}
+.figcap{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.trust span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;color:#6b5540}
+.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cta button{flex:1;min-width:150px}
+.btn2{background:#fff;color:#b45a1f;border:2px solid var(--accent);padding:12px 22px;border-radius:999px;font-size:16px;cursor:pointer;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:center}
+.step .num{width:40px;height:40px;margin:0 auto 10px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:13px;line-height:1.7;color:#6b5540}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.scene{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 14px;text-align:center}
+.scene .ic{font-size:30px}
+.scene h3{margin:10px 0 6px;font-size:15px}
+.scene p{margin:0;font-size:13px;line-height:1.7;color:#6b5540}
+.pricebox{background:#fff;border:2px solid #f0d9b8;border-radius:16px;padding:22px;margin-top:14px}
+.pricebox .big{font-size:32px;font-weight:800;color:var(--accent)}
+.pricebox td:last-child{text-align:right;font-weight:700;color:#b45a1f}
+.emptybox{background:linear-gradient(135deg,#fff,#fbeedd);border:2px dashed #e8c491;border-radius:16px;padding:30px 20px;text-align:center;margin-top:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:15px}
+.faq p{margin:8px 0 0;font-size:14px;line-height:1.8;color:#6b5540}
 </style>
 <meta name="google-adsense-account" content="ca-pub-2074335116979449">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2074335116979449" crossorigin="anonymous"></script>
@@ -52,12 +82,66 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 <main>
   <!-- HOME -->
   <section id="v-home">
-    <div class="card">
-      <h2>这是什么服务？</h2>
-      <p>「出租大叔」把阅历丰富、为人可靠的中年男性介绍给你：陪你聊天、听你倾诉、聊聊人生与职场困惑，陪吃饭、散步、看演出、逛展览。就像一位见多识广的长辈朋友，陪你把心事说开，把日子过顺。</p>
-      <p class="price">统一价 ¥99 / 小时</p>
-      <p class="muted">交通、餐饮、门票等实费由客户另付；提交预约不扣款，运营确认后联系付款。</p>
+    <div class="hero">
+      <h2>找个大叔，<em>聊聊人生</em></h2>
+      <p class="sub">职场卡住了、心事没处说、一个人吃饭没意思——找一位阅历丰富的大叔，喝杯茶，聊聊。低压力，不评判，像一位邻家老哥。</p>
+      <span class="clarify">不是约会，是陪伴 · 只在公共场所见面</span>
+      <img src="hero.jpg" alt="大叔陪喝茶聊天">
+      <p class="figcap">氛围示意图</p>
+      <div class="cta">
+        <button class="primary" onclick="go('find')">找大叔</button>
+        <button class="btn2" onclick="go('join')">我是大叔，想入驻</button>
+      </div>
+      <div class="trust"><span>🛡 公共场所见面</span><span>✓ 实名审核上架</span><span>⚖ 投诉3次自动下架</span><span>💬 健康陪伴守则</span></div>
     </div>
+
+    <div class="card">
+      <h2>三步，约到一位大叔</h2>
+      <p class="muted">流程写死在系统里，信任先行</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>选大叔</h3><p>按城市、话题看大叔资料：年龄、阅历、擅长聊什么，挑一位合眼缘的。</p></div>
+        <div class="step"><div class="num">2</div><h3>提交预约</h3><p>写下想聊的事，给出 3 个候选时间，选一个公共场所见面点。提交免费，得到查询码随时查进度。</p></div>
+        <div class="step"><div class="num">3</div><h3>确认后见面</h3><p>运营确认后联系付款，¥99/小时。咖啡馆、茶馆、公园——只在公共场所。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>大叔能陪你做什么</h2>
+      <p class="muted">卖的不是「租个人」，是「不孤单的空间」</p>
+      <div class="scenes">
+        <div class="scene"><div class="ic">🍵</div><h3>倾诉聊天</h3><p>心事说给一个不评判你的人听，说完就轻了。</p></div>
+        <div class="scene"><div class="ic">🧭</div><h3>人生咨询</h3><p>职场、家庭、转行——听听过来人的看法。</p></div>
+        <div class="scene"><div class="ic">🚶</div><h3>陪吃饭散步</h3><p>一个人吃饭没意思，散步缺个伴。</p></div>
+        <div class="scene"><div class="ic">🎭</div><h3>陪看演出</h3><p>话剧、展览、球赛，有人一起聊才尽兴。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>价格透明，不藏着掖着</h2>
+      <div class="pricebox">
+        <div style="text-align:center"><span class="big">¥99</span> / 小时 · 统一价</div>
+        <table>
+          <tr><td>预约提交</td><td>免费</td></tr>
+          <tr><td>付款时机</td><td>运营确认后</td></tr>
+          <tr><td>交通、餐饮、门票</td><td>客户另付</td></tr>
+          <tr><td>见面地点</td><td>公共场所</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>首批大叔招募中</h2>
+      <p class="muted">列表为空，是因为我们只上架审核通过的真人</p>
+      <div class="emptybox">
+        <h3>👴 第一批大叔正在审核</h3>
+        <p>35 岁以上、阅历真实、愿意倾听——通过审核的大叔会陆续上架。<br>想预约？先去「找大叔」看看，上架后即可预约。</p>
+        <div class="cta">
+          <button class="primary" onclick="go('join')">申请当大叔</button>
+          <button class="btn2" onclick="go('find')">看看大叔列表</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>健康陪伴守则</h2>
       <ul>
@@ -67,15 +151,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
         <li>每位大叔都经过运营审核；投诉满三次自动下架。</li>
         <li>未满 18 岁不得预约。</li>
       </ul>
-      <button class="primary" onclick="go('find')">去找大叔</button>
     </div>
-    <div class="card">
-      <h2>预约流程</h2>
-      <ul>
-        <li>1. 在「找大叔」里选一位大叔，填写需求、三个候选时间与公共场所见面地点。</li>
-        <li>2. 提交后得到 12 位查询码，在「我的」里随时查进度。</li>
-        <li>3. 运营确认后联系你付款，确认见面细节。</li>
-      </ul>
+
+    <div class="card faq">
+      <h2>常见问题</h2>
+      <details open><summary>这是约会服务吗？</summary><p>不是。出租大叔提供的是聊天、倾听、人生咨询等健康陪伴，只在公共场所见面，禁止私下约定与交换联系方式。</p></details>
+      <details><summary>安全吗？</summary><p>大叔需经运营审核才能上架；见面地点在预约时就定为公共场所；投诉满 3 次自动下架。详见<a href="/safety">安全守则</a>。</p></details>
+      <details><summary>多少钱？怎么付？</summary><p>¥99/小时统一价。提交预约免费，运营确认后再联系付款；交通、餐饮等费用另付。更多问题见<a href="/faq">常见问题</a>。</p></details>
     </div>
   </section>
 
